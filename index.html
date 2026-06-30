@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherTasks — Elegant Kanban Task Management</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Application Wrapper -->
+  <div id="app" class="app-root">
+
+    <!-- ================= AUTH VIEW ================= -->
+    <div id="auth-view" class="auth-view-container hidden">
+      <div class="auth-card-wrapper">
+        <div class="brand-header">
+          <div class="brand-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h1>AetherTasks</h1>
+          <p>Streamline your productivity in a beautiful workspace.</p>
+        </div>
+
+        <!-- Login Card -->
+        <div id="login-container" class="auth-card">
+          <h2>Welcome Back</h2>
+          <p class="subtitle">Please sign in to access your dashboard</p>
+          <form id="login-form">
+            <div class="error-message hidden"></div>
+            <div class="form-group">
+              <label for="login-username">Username or Email</label>
+              <input type="text" id="login-username" placeholder="Enter username or email" required autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+          <div class="auth-footer">
+            Don't have an account? <a href="#" id="show-register-btn">Create one now</a>
+          </div>
+        </div>
+
+        <!-- Register Card -->
+        <div id="register-container" class="auth-card hidden">
+          <h2>Create Account</h2>
+          <p class="subtitle">Sign up to start tracking your tasks</p>
+          <form id="register-form">
+            <div class="error-message hidden"></div>
+            <div class="form-group">
+              <label for="register-username">Username</label>
+              <input type="text" id="register-username" placeholder="Choose a username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email Address</label>
+              <input type="email" id="register-email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input type="password" id="register-password" placeholder="At least 6 characters" required autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="register-confirm-password">Confirm Password</label>
+              <input type="password" id="register-confirm-password" placeholder="Repeat your password" required autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+          <div class="auth-footer">
+            Already have an account? <a href="#" id="show-login-btn">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DASHBOARD VIEW ================= -->
+    <div id="dashboard-view" class="dashboard-container hidden">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <span class="brand-name">AetherTasks</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-title">Filters</div>
+          <div class="form-group filter-group">
+            <label for="filter-priority">Filter by Priority</label>
+            <select id="filter-priority" class="select-input">
+              <option value="">All Priorities</option>
+              <option value="high">🔴 High Priority</option>
+              <option value="medium">🟡 Medium Priority</option>
+              <option value="low">🟢 Low Priority</option>
+            </select>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="user-info">
+              <span id="user-display-name" class="username">Guest</span>
+              <span class="user-role">Workspace Owner</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn btn-logout" title="Log Out">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <!-- Top Action Bar -->
+        <header class="content-header">
+          <div class="header-title-section">
+            <h1>My Workspace</h1>
+            <p id="current-date" class="current-date">Kanban Board</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-bar">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-query" placeholder="Search tasks...">
+            </div>
+            <button id="btn-create-task" class="btn btn-primary btn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              <span>New Task</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Kanban Board columns -->
+        <div class="kanban-board">
+          <!-- To Do Column -->
+          <div class="board-column" data-status="todo">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-indicator indicator-todo"></span>
+                <h3>To Do</h3>
+              </div>
+            </div>
+            <div id="board-todo" class="column-cards-container">
+              <!-- Cards dynamically inserted -->
+            </div>
+          </div>
+
+          <!-- In Progress Column -->
+          <div class="board-column" data-status="in-progress">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-indicator indicator-progress"></span>
+                <h3>In Progress</h3>
+              </div>
+            </div>
+            <div id="board-in-progress" class="column-cards-container">
+              <!-- Cards dynamically inserted -->
+            </div>
+          </div>
+
+          <!-- Done Column -->
+          <div class="board-column" data-status="done">
+            <div class="column-header">
+              <div class="column-title">
+                <span class="column-indicator indicator-done"></span>
+                <h3>Done</h3>
+              </div>
+            </div>
+            <div id="board-done" class="column-cards-container">
+              <!-- Cards dynamically inserted -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ================= TASK MODAL ================= -->
+  <div id="task-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">New Task</h3>
+        <button id="modal-close" class="btn-close-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="task-form">
+        <div class="error-message hidden"></div>
+        <input type="hidden" id="modal-task-id">
+        <input type="hidden" id="modal-task-status">
+
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" placeholder="What needs to be done?" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc">Description</label>
+          <textarea id="task-desc" placeholder="Add some details about this task..." rows="3"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="form-group col-6">
+            <label for="task-due-date">Due Date</label>
+            <input type="date" id="task-due-date">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    // Set current date in header
+    const dateEl = document.getElementById('current-date');
+    if (dateEl) {
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      dateEl.textContent = new Date().toLocaleDateString(undefined, options);
+    }
+  </script>
+</body>
+</html>
